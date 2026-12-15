@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rohit Rawat, Product Designer</title>
+<meta name="claude:search" content="A personal portfolio website for a UI/UX and product designer, styled like a macOS desktop with clock, calendar and player widgets, project folders and a dock. Below are highlight cards, folder-tab sections with yellow notepad cards, a project list, an about-me text window and a footer of contact links. It resembles an OS desktop portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: light, playful, precise — a designer's desktop
+   IDEA: the portfolio is a Mac desktop: widgets, folders, a dock, a text file
+   PICTURE: the desktop hero with live clock, calendar and a "now designing" player
+   COLOUR and TYPE: white ground, ink #1e1e1e, grey tabs #e4e5e9, notepad yellow, blue pills; Bricolage Grotesque
+   LAYOUT: full desktop hero, highlights row, stacked folder tabs, project list, about window, footer */
+:root{color-scheme:light;--bg:#fff;--ink:#1e1e1e;--mute:#6b6e75;--soft:#f6f7f9;--tab:#e4e5e9;--line:#ececef;--blue:#4c9be8;--sh:0 1px 2px rgba(0,0,0,.05),0 14px 34px rgba(20,20,40,.10)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(3vw,16px)}
+h2{font-size:clamp(26px,3vw,32px);font-weight:800;letter-spacing:-.025em;margin:0 0 28px}
+.card{background:#fff;border-radius:16px;box-shadow:var(--sh)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:16px;padding:7px 20px;font-size:13px;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar b{font-weight:800}.bar .m{color:var(--mute)}.bar .t{margin-left:auto;white-space:nowrap}
+@media(max-width:520px){.bar .m{display:none}}
+</style>
+<header class="bar" id="top"><b>RR</b><span>Rohit Rawat</span><span class="m">Senior UI/UX &amp; Product Designer</span><span class="t" id="clockBar">&nbsp;</span></header>
+
+<style>
+.desk{position:relative;min-height:max(620px,calc(100vh - 230px));padding:56px 18px 30px;display:grid;grid-template-columns:minmax(0,1fr);background:#fafafa}
+.wid{position:absolute;left:16px;top:70px;width:320px;height:470px;z-index:2}
+.drag{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:box-shadow .2s}.drag.dragging{cursor:grabbing;box-shadow:0 24px 50px rgba(0,0,0,.18)}.f.drag.dragging{box-shadow:none}
+.tip{margin-top:18px;font-size:13px;color:#9a9da4}.tip button{font:inherit;color:var(--blue);background:none;border:0;cursor:pointer;padding:4px}
+.wid>*{position:absolute}
+.clk{left:0;top:10px;width:150px;height:150px;padding:10px}.clk svg{width:100%;height:100%}
+.cal{left:118px;top:0;width:150px;padding:14px 14px 10px}.cal h4{margin:0;font-size:10px;font-weight:700;color:#e5483b;text-transform:uppercase}.cal .d{font-size:20px;font-weight:700;line-height:1.1}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;font-size:8px;text-align:center;color:#555;margin-top:6px}.cal .g span{aspect-ratio:1;display:grid;place-items:center}.cal .g .on{background:#111;color:#fff;border-radius:50%;font-weight:700}
+.ply{left:228px;top:0;width:306px;padding:16px}
+.ply .r{display:flex;gap:14px}.ply .art{width:70px;height:70px;border-radius:8px;flex:none;background:linear-gradient(140deg,#0F3CD9,#18a3c8 55%,#2FA52D);display:grid;place-items:center;color:#fff;font-weight:800;font-size:26px}
+.ply b{font-size:14px}.ply small{display:block;font-size:11px;color:var(--mute)}.ply .ctl{display:flex;gap:16px;margin-top:10px;font-size:13px}
+.ply .p{height:3px;border-radius:3px;background:var(--line);margin-top:14px;overflow:hidden}.ply .p i{display:block;height:100%;background:#999;animation:pr 30s linear infinite}
+.ply .tm{display:flex;justify-content:space-between;font-size:9px;color:var(--mute);margin-top:4px}
+@keyframes pr{from{width:0}to{width:100%}}
+.wth{left:0;top:160px;width:306px;padding:14px 16px}.wth .k{font-size:10px;color:var(--mute)}
+.wth .row{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:9px;color:var(--mute);margin-top:10px;gap:4px}.wth .row b{display:block;color:var(--ink);font-weight:500;font-size:9px}.wth .row i{display:block;font-style:normal;font-size:13px;color:#f2b100;margin:3px 0}
+.pic{left:10px;top:300px;width:142px;height:142px;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#dfe7f5,#c7d6ee);display:grid;place-items:center;text-align:center;font-size:11px;color:#58627a;transform:rotate(-1.5deg)}
+.pic b{display:block;font-size:44px;color:#0F3CD9;line-height:1}.pic img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.hero{grid-column:1;align-self:center;text-align:center;padding:40px 10px;z-index:1}
+.hero h1{font-size:clamp(34px,4.4vw,48px);font-weight:800;line-height:1.05;letter-spacing:-.025em;margin:0 0 22px;color:#000}
+.hero h1 u{text-decoration:none;border-bottom:3px solid #c9ccd3}
+.hero p{font-size:16px;color:var(--mute);max-width:520px;margin:0 auto;line-height:1.6}
+.fol{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 4px;margin-top:30px}
+.f{display:grid;justify-items:center;gap:2px;text-decoration:none;font-size:12px;text-align:center;line-height:1.2;width:96px}
+.f span{background:rgba(255,255,255,.8);padding:2px 5px;border-radius:4px}
+.f svg{width:54px;height:44px}.f:hover svg{filter:brightness(1.07)}
+.apps{position:absolute;right:16px;bottom:30px;padding:14px;display:grid;grid-template-columns:repeat(4,38px);gap:10px}
+.apps a{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px;text-decoration:none}
+@media(max-width:1100px){.wid{transform:scale(.8);transform-origin:top left}}
+@media(max-width:900px){.drag{translate:none!important;cursor:auto;touch-action:auto}.tip{display:none}.desk{grid-template-columns:1fr;padding-top:60px}.wid{position:relative;left:auto;top:auto;margin:0 auto;transform:none;width:min(540px,100%);height:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}.wid>*{position:static;width:auto;transform:none}.ply,.wth{grid-column:1/-1}.clk{height:auto;aspect-ratio:1}.pic{grid-column:1/-1;justify-self:center;width:180px!important;height:180px;transform:none}.hero{grid-row:1}.apps{position:static;margin:20px auto 0;grid-template-columns:repeat(8,38px)}}
+@media(max-width:420px){.apps{grid-template-columns:repeat(4,38px)}}
+</style>
+<section class="desk">
+  <div class="wid">
+    <div class="card clk drag" data-id="clk"><svg viewBox="0 0 120 120" id="clk"></svg></div>
+    <div class="card cal drag" data-id="cal"><h4 id="calDay"></h4><div class="d" id="calNum"></div><div class="g" id="calGrid"></div></div>
+    <div class="card wth drag" data-id="wth"><div class="k">Noida</div><div class="row" id="wk"></div></div>
+    <div class="card pic drag" data-id="pic"><img src="img/me.jpg" alt="Rohit Rawat" draggable="false"></div>
+  </div>
+
+  <div class="hero">
+    <h1>I'm Rohit.<br>I design products at <u>M1xchange</u>.</h1>
+    <p>Designing credit intelligence, lead generation and AI assistants — and the design system that keeps them consistent.</p>
+    <div style="margin-top:22px"><button class="dl rdl" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>Download resume</button></div>
+    <nav class="fol" aria-label="Projects">
+    <a class="f drag" data-id="f-mynie" href="#case-mynie"><svg viewBox="0 0 58 46"><use href="#fold"/></svg><span>Mynie AI</span></a>
+    <a class="f drag" data-id="f-vhc" href="#case-vhc"><svg viewBox="0 0 58 46"><use href="#fold"/></svg><span>ChainSight VHC</span></a>
+    <a class="f drag" data-id="f-ds" href="#case-ds"><svg viewBox="0 0 58 46"><use href="#fold"/></svg><span>Design System</span></a>
+    <a class="f drag" data-id="f-m3" href="#case-m3"><svg viewBox="0 0 58 46"><use href="#fold"/></svg><span>M3 Lead Gen</span></a>
+  </nav>
+  </div>
+
+
+
+  <div class="card apps drag" data-id="apps" aria-label="Tools">
+    <a style="background:#1e1e1e" title="Figma">F</a><a style="background:#0a66c2" href="#contact" title="LinkedIn">in</a><a style="background:#ea4c89" title="Dribbble">Dr</a><a style="background:#1769ff" title="Behance">Bē</a>
+    <a style="background:#d97757" title="Claude">✳</a><a style="background:#111" title="Notion">N</a><a style="background:#ea4335" href="#contact" title="Email">@</a><a style="background:#2FA52D" title="Credit iQ">iQ</a>
+  </div>
+  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3fb"/><stop offset="1" stop-color="#5ab8f2"/></linearGradient><symbol id="fold" viewBox="0 0 58 46"><path d="M2 7a4 4 0 0 1 4-4h14l5 5h27a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#56aee8"/><path d="M2 14a4 4 0 0 1 4-4h46a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="url(#fg)"/></symbol></defs></svg>
+</section>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;justify-content:center;pointer-events:none}
+.dock div{pointer-events:auto;display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:18px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--sh);height:fit-content}
+.dock a{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;text-decoration:none;color:#fff;font-weight:800;transition:transform .18s}
+.dock a:hover{transform:translateY(-4px) scale(1.08)}
+.dock a,.dock button{position:relative}
+.dock button{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;border:0;cursor:pointer;font:800 15px/1 'Bricolage Grotesque',sans-serif;transition:transform .18s}
+.dock button:hover{transform:translateY(-4px) scale(1.08)}
+.dock [data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,4px);white-space:nowrap;padding:5px 10px;border-radius:7px;background:rgba(30,30,30,.92);color:#fff;font:500 12px/1.2 'Bricolage Grotesque',sans-serif;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.dock [data-tip]::before{content:"";position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);border:6px solid transparent;border-top-color:rgba(30,30,30,.92);border-bottom:0;opacity:0;transition:opacity .15s}
+.dock [data-tip]:hover::after,.dock [data-tip]:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.dock [data-tip]:hover::before,.dock [data-tip]:focus-visible::before{opacity:1}
+.dock .sep{width:1px;height:30px;background:var(--line)}
+.dock .cd{background:#fff;color:#111;box-shadow:inset 0 0 0 1px var(--line);display:grid;line-height:1;font-size:15px}.dock .cd small{font-size:7px;color:#e5483b}
+</style>
+<div class="dock"><div>
+  <a href="#top" data-tip="Home" aria-label="Home" style="background:#fff;color:#111;box-shadow:inset 0 0 0 1px var(--line)">R</a><span class="sep"></span>
+  <a href="#projects" data-tip="Projects" aria-label="Projects" style="background:linear-gradient(#5aaef7,#2f86ec)">▤</a>
+  <a href="#work" data-tip="Work &amp; experience" aria-label="Work and experience" style="background:linear-gradient(#b27cf6,#8a4be8)">✦</a>
+  <a href="#about" data-tip="About me" aria-label="About me" style="background:linear-gradient(#ff6b7d,#ec3a52)">♥</a>
+  <button type="button" class="rdl" data-tip="Download resume" aria-label="Download resume" style="background:linear-gradient(#ffb347,#f08a1c);color:#fff"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></button>
+  <a href="#contact" data-tip="Contact" aria-label="Contact" style="background:linear-gradient(#4fd46b,#28b14c)">✉</a>
+</div></div>
+
+
+
+
+
+
+<style>
+.pjx{padding:80px 0 30px}
+.pjh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:28px}.pjh h2{margin:0}
+.more{color:#1a73e8;font-weight:600;font-size:16px;text-decoration:none}.more:hover{text-decoration:underline}
+.fw{border-radius:14px;background:#fff;box-shadow:0 0 0 1px #e2e3e7,0 18px 40px rgba(0,0,0,.08)}
+.fw .tt{position:relative;height:38px;border-radius:14px 14px 0 0;background:linear-gradient(#f7f7f8,#ececee);border-bottom:1px solid #dcdde1;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#555}
+.fw .tt i{position:absolute;top:13px;width:12px;height:12px;border-radius:50%}
+.fw .tt small{position:absolute;right:16px;font-weight:400;color:#9a9da4}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:30px 20px;padding:40px clamp(18px,4vw,48px) 44px}
+.fx{position:relative;display:grid;justify-items:center;text-align:center;gap:10px;text-decoration:none;padding:12px 8px;border-radius:14px}
+.fx:hover,.fx:focus-visible{background:light-dark(rgba(76,155,232,.08),rgba(76,155,232,.16));outline:none}
+.fx .ic{position:relative;width:170px;height:132px}
+.fx .ic .back{position:absolute;inset:0;border-radius:10px;background:#56aee8}
+.fx .ic .back:before{content:"";position:absolute;left:0;top:-10px;width:62px;height:20px;border-radius:8px 8px 0 0;background:#56aee8}
+.fx .ic img{position:absolute;left:14px;right:14px;top:-14px;width:calc(100% - 28px);height:92px;object-fit:cover;object-position:left top;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);transition:transform .3s}
+.fx:hover .ic img{transform:translateY(-12px) rotate(-2deg)}
+.fx .ic .front{position:absolute;left:0;right:0;bottom:0;height:86px;border-radius:8px 8px 10px 10px;background:linear-gradient(#8fd3fb,#5ab8f2);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.fx b{font-size:15px;font-weight:600;line-height:1.25}
+.fx small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.pv{position:absolute;left:50%;bottom:calc(100% - 6px);z-index:15;width:320px;max-width:86vw;transform:translate(-50%,10px) scale(.97);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s;background:#fff;border-radius:14px;box-shadow:0 0 0 1px #e2e3e7,0 24px 50px rgba(20,25,60,.22);overflow:hidden;text-align:left}
+.fx:hover .pv,.fx:focus-visible .pv{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+.pv img{display:block;width:100%;height:170px;object-fit:cover;object-position:left top;border-bottom:1px solid var(--line)}
+.pv div{padding:14px 16px 16px}.pv b{display:block;font-size:15px;margin-bottom:4px}.pv p{margin:0 0 10px;font-size:13.5px;line-height:1.5;color:#555960}
+.pv em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--blue)}
+@media(hover:none){.pv{display:none}}
+</style>
+<section class="pjx" id="projects"><div class="wrap">
+  <div class="pjh"><h2>Projects</h2><a class="more" href="https://www.behance.net/mountainmanrawat">More Projects →</a></div>
+  <div class="fw">
+    <div class="tt"><i style="left:14px;background:#ff5f57"></i><i style="left:34px;background:#febc2e"></i><i style="left:54px;background:#28c840"></i>Projects<small>4 items</small></div>
+    <div class="fgrid">
+      <a class="fx" href="#case-vhc"><div class="pv" aria-hidden="true"><img src="img/t-vhc.jpg" alt="" loading="lazy"><div><b>VHC · Vendor Health Check</b><p>Credit analysts checked every vendor across six portals. VHC brings it into one entity view — one composite score, six signals, compliance and TReDS payment behaviour — so they can judge vendor safety in minutes.</p><em>Open case study →</em></div></div><div class="ic"><span class="back"></span><img src="img/t-vhc.jpg" alt="" loading="lazy"><span class="front"></span></div><div><b>VHC · Vendor Health Check</b><small>Credit iQ · UX case study</small></div></a>
+      <a class="fx" href="#case-mynie"><div class="pv" aria-hidden="true"><img src="img/t-my.jpg" alt="" loading="lazy"><div><b>Mynie AI · Phase 2</b><p>Moved the AI assistant from a full-page chat into a side panel. It knows the screen you are on, suggests questions for it, and makes the cards behind each answer glow on screen.</p><em>Open case study →</em></div></div><div class="ic"><span class="back"></span><img src="img/t-my.jpg" alt="" loading="lazy"><span class="front"></span></div><div><b>Mynie AI · Phase 2</b><small>Credit iQ · AI UX</small></div></a>
+      <a class="fx" href="#case-m3"><div class="pv" aria-hidden="true"><img src="img/t-m3.jpg" alt="" loading="lazy"><div><b>M3 Lead Generation</b><p>A console for cross-border trade finance: RMs capture leads, every deal is screened against financier mandates, and offers are compared and accepted in one auditable flow. 4 roles, 9 modules, 8 deal statuses.</p><em>Open case study →</em></div></div><div class="ic"><span class="back"></span><img src="img/t-m3.jpg" alt="" loading="lazy"><span class="front"></span></div><div><b>M3 Lead Generation</b><small>M1NXT ITFS · Product design</small></div></a>
+      <a class="fx" href="#case-ds"><div class="pv" aria-hidden="true"><img src="img/vhc-38.jpg" alt="" loading="lazy"><div><b>M1 design system</b><p>A design system I built from scratch and shared across M1, M3 and UFX — colour, type, status tags, components and patterns that every project here is built on.</p><em>Open case study →</em></div></div><div class="ic"><span class="back"></span><img src="img/vhc-38.jpg" alt="" loading="lazy"><span class="front"></span></div><div><b>M1 design system</b><small>M1 · M3 · UFX</small></div></a>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.list{padding:60px 0 90px}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:6px}.lh h2{margin:0}
+.dl{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:var(--ink);color:#fff;font:700 14px/1 'Bricolage Grotesque',sans-serif;border:0;cursor:pointer;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.dl:hover{background:#000}.dl svg{width:15px;height:15px}
+.dl.ghost{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line),0 3px 8px rgba(0,0,0,.05)}
+.xp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+.xp h3{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em}.xp .r{color:var(--ink);font-weight:500;margin-top:2px}.xp .d{color:var(--mute);font-size:14px;margin-top:4px}
+.xp h5{margin:16px 0 6px;font-size:14px;font-weight:700}.xp h5:first-child{margin-top:0}
+.xp ul{margin:0;padding-left:18px;color:#555960;font-size:15px;line-height:1.6}.xp li{margin:3px 0}
+.xp .lead{margin:0 0 6px;color:#46494f;font-size:15px}
+.xp .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.xp .tags span{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:#555960}
+@media(max-width:700px){.xp{grid-template-columns:1fr;gap:10px}}
+</style>
+<section class="list" id="work"><div class="wrap">
+  <div class="lh"><h2>Work &amp; experience</h2><button class="dl ghost rdl" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>Download resume</button></div>
+  <p style="color:var(--mute);margin:0 0 10px">6+ years designing web and mobile products — most recently data-heavy fintech for credit risk, lead generation, investing and supply-chain finance.</p>
+
+  <div class="xp"><div><h3>M1xchange</h3><div class="r">Product Designer</div><div class="d">Jul 2025 – Present · Delhi NCR</div></div>
+    <div>
+      <h5>M3 Lead Generation &amp; multi-product design system</h5>
+      <ul><li>Created a design system from scratch, shared across M1, M3 and UFX, with tokens for colour, typography, spacing and radius.</li><li>Built reusable components with variants: side menu, tables, drawer, pop-up, accordion, dropdown, alerts, forms and file upload.</li><li>Designed the M3 Lead Generation platform for creating and tracking leads, offers, links and reports.</li></ul>
+      <h5>ChainSight · Vendor Health Check (VHC)</h5>
+      <ul><li>Designed a credit-health platform end to end that scores vendors and customers from 0 to 100 using MCA, GST, EPFO, bureau, banking, litigation and TReDS data.</li><li>Delivered Phase 1 dev-ready (bulk PAN onboarding, portfolio dashboard, six-tab entity view, alerts) and Phase 2 (10-year score trends, compliance flags, TReDS repayment module).</li><li>Wrote the PRD and case study, and built a data-first component set with a red / amber / green risk colour system.</li></ul>
+      <h5>What's New · release announcements</h5>
+      <ul><li>Designed a central What's New page for buyer, seller, financier and internal portals: month filter, feed, category tags, media and "Was this helpful?" feedback.</li><li>Designed the admin console: one multi-portal create and edit form with rich-text editor, preview, Published / Draft / Archived tabs and drag-and-drop ordering.</li><li>Designed the discovery layer: a nav badge with the month's update count, a login pop-up after each release, and click and feedback tracking.</li></ul>
+    </div></div>
+
+  <div class="xp"><div><h3>Pantelwar Private Limited</h3><div class="r">Senior UI/UX Designer</div><div class="d">Dec 2023 – May 2025 · Noida</div></div>
+    <div><p class="lead">Led design and UX strategy for fintech apps, including SMC's mutual fund investment app and the Fingyani advisory platform.</p>
+      <ul><li>Built high-fidelity prototypes and interactive design systems aligned with client goals.</li><li>Worked with PMs and developers in agile sprints to ship on schedule.</li><li>Ran user testing and fed results back into the designs.</li><li>Created scalable component libraries that improved consistency and cut development time.</li></ul>
+      <div class="tags"><span>SMC Mutual Fund · Easy Invest</span><span>Fingyani advisory platform</span></div></div></div>
+
+  <div class="xp"><div><h3>Gortnm Private Limited</h3><div class="r">Senior UI/UX Designer</div><div class="d">Dec 2021 – Dec 2023 · Noida</div></div>
+    <div><ul><li>Designed the admin panel for Physics Wallah's ed-tech platform, improving web journeys for educators.</li><li>Designed Khiladi Adda, a mobile-first fantasy gaming app focused on engagement and retention.</li></ul></div></div>
+
+  <div class="xp"><div><h3>Gensofts Info Solutions</h3><div class="r">UI Designer</div><div class="d">Aug 2019 – Sep 2021 · Noida</div></div>
+    <div><ul><li>Worked on user flows, wireframes, prototypes and usability tests across client projects.</li><li>Created early-stage mockups, personas and component libraries in Figma and Adobe XD.</li></ul></div></div>
+
+  <div class="xp"><div><h3>Other projects</h3><div class="d">Pantelwar · 2023 – 2025</div></div>
+    <div><h5>SMC Mutual Fund · Easy Invest</h5><ul><li>Mobile app to explore, compare and invest in mutual funds — fund discovery, SIP setup, portfolio tracking and performance analytics for beginner and advanced investors.</li></ul>
+      <h5>Fingyani · fintech insight &amp; advisory</h5><ul><li>Responsive web and mobile platform for personalised investment insights — onboarding, goal setting and risk-profile-based recommendations.</li></ul></div></div>
+</div></section>
+
+<style>
+.ab{padding:20px 0 90px}
+.win{border-radius:12px;box-shadow:0 0 0 1px #e2e3e7,0 18px 40px rgba(0,0,0,.08);overflow:hidden;background:#fff}
+.win .tt{position:relative;height:34px;background:linear-gradient(#f7f7f8,#ececee);border-bottom:1px solid #dcdde1;display:grid;place-items:center;font-size:12px;color:#555}
+.win .tt i{position:absolute;top:11px;width:12px;height:12px;border-radius:50%}
+.win .in{display:grid;grid-template-columns:1fr 1fr;gap:36px 40px;padding:clamp(24px,5vw,56px)}
+.win h4{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.14em;color:#8c8f96}
+.win p{margin:0;color:#46494f;font-size:15px;line-height:1.65}
+.win .sk{display:grid;gap:10px;font-size:14px;color:#46494f;line-height:1.5}.win .sk b{color:var(--ink);font-weight:600}
+.win .full{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line)}
+details summary{cursor:pointer;list-style:none;font-size:12px;font-weight:600;letter-spacing:.14em;color:#8c8f96;margin-top:28px}details summary::-webkit-details-marker{display:none}
+details p{margin-top:10px}
+@media(max-width:700px){.win .in{grid-template-columns:1fr}}
+</style>
+<section class="ab" id="about"><div class="wrap"><div class="win">
+  <div class="tt"><i style="left:14px;background:#ff5f57"></i><i style="left:34px;background:#febc2e"></i><i style="left:54px;background:#28c840"></i>about-me.txt</div>
+  <div class="in">
+    <div><h4>THEN</h4><p>Started in 2019 as a UI designer at Gensofts, working on flows, wireframes and prototypes. Grew into Senior UI/UX roles at Gortnm — ed-tech for Physics Wallah and a fantasy gaming app — and at Pantelwar, leading design for fintech apps like SMC's mutual fund app and Fingyani.</p></div>
+    <div><h4>NOW</h4><p>Product designer at M1xchange since July 2025, with 6+ years behind me. I design data-heavy fintech — credit risk, lead generation and supply-chain finance — and take products from research and flows to dev-ready Figma files, PRDs and case studies. I'm strongest where complex financial data has to become a clear decision.</p>
+      <details><summary>THE FUTURE ＋</summary><p>Going deeper into AI-native product design — interfaces that understand context and make complex finance feel simple.</p></details></div>
+    <div><h4>SKILLS</h4><div class="sk"><div><b>Design</b> — UI/UX, interaction design, information architecture, data-dense dashboards, design systems, mobile-first, motion</div><div><b>Research &amp; product</b> — interviews, usability and A/B testing, journey mapping, prototyping, PRDs and specs</div><div><b>Tools</b> — Figma, Adobe XD, Photoshop, Illustrator, Premiere Pro, Animate · HTML, CSS, JS basics</div></div></div>
+    <div><h4>EDUCATION</h4><div class="sk"><div><b>B.Com</b> — Delhi University (SOL), 2018 – 2021</div><div><b>Front-end development</b> — Relevel by Unacademy, 2022 – 2023</div><div><b>Certificate in UI Design</b> — Arena Animation</div></div>
+      <h4 style="margin-top:24px">DOMAINS</h4><p style="font-size:14px">Fintech, credit risk, mutual funds and investing, supply-chain finance (TReDS), ed-tech, gaming</p></div>
+    <div class="full"><p style="font-size:14px;color:var(--mute)">The full story, on two pages.</p><button class="dl rdl" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>Download resume (PDF)</button></div>
+  </div>
+</div></div></section>
+
+<style>
+.ft{border-top:1px solid var(--line);padding:56px 0 120px}
+.ft .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.9fr);gap:30px}
+.me{display:flex;gap:14px;align-items:center}.me .lg{width:44px;height:44px;border-radius:11px;background:#fff;box-shadow:0 0 0 1px var(--line),0 3px 8px rgba(0,0,0,.06);display:grid;place-items:center;font-weight:800}
+.me p{margin:0;color:var(--mute)}
+.ico{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.ico a{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;text-decoration:none}
+.lk{display:grid;gap:8px;align-content:start}.lk a,.lk button{text-decoration:none;font:500 16px 'Bricolage Grotesque',sans-serif;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer}.lk a:hover,.lk button:hover{text-decoration:underline}
+.cr{color:var(--mute);font-size:14px}.cr a{color:inherit}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);z-index:90;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.on{opacity:1}
+@media(max-width:760px){.ft .wrap{grid-template-columns:1fr}}
+</style>
+<footer class="ft" id="contact"><div class="wrap">
+  <div><div class="me"><div class="lg" style="overflow:hidden;padding:0"><img src="img/me.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div><div><b>Rohit Rawat.</b><p>Senior UI/UX &amp; product designer who builds the system, not just the screen.</p></div></div>
+    <div class="ico"><a style="background:#0a66c2" href="https://www.linkedin.com/in/rohitraw10" title="LinkedIn">in</a><a style="background:#1769ff" href="https://www.behance.net/mountainmanrawat" title="Behance">Bē</a><a style="background:#111" href="https://rohitrawat.designfolio.me" title="Designfolio">D</a><a style="background:#ea4335" href="mailto:rohitsinghrawat8@gmail.com" title="Email">@</a></div></div>
+  <div class="lk"><a href="mailto:rohitsinghrawat8@gmail.com">Email →</a><a href="https://www.linkedin.com/in/rohitraw10">LinkedIn →</a><a href="https://www.behance.net/mountainmanrawat">Behance →</a><a href="https://rohitrawat.designfolio.me">Designfolio →</a><button class="rdl" type="button">Resume (PDF) →</button></div>
+  <div class="cr">Noida, Delhi NCR<br>rohitsinghrawat8@gmail.com<br><br>© 2026 Rohit Rawat</div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+let dl=null;const dlp=(window.claude&&window.claude.use?window.claude.use('downloads'):Promise.resolve(null)).then(d=>{dl=d}).catch(()=>{});
+let pdf=null;const get=async()=>pdf||(pdf=await (await fetch('Rohit_Rawat_Resume.pdf')).blob());
+const open=()=>{const a=document.createElement('a');a.href='Rohit_Rawat_Resume.pdf';a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+document.querySelectorAll('.rdl').forEach(b=>b.addEventListener('click',async()=>{
+  if(!dl){open();return}
+  try{await dl.save({filename:'Rohit_Rawat_Resume.pdf',data:await get()});toast('Resume downloaded')}
+  catch(e){const c=e&&e.code;if(c==='declined')return;if(c==='rate_limited'){toast('One moment — try again');return}open()}
+}));
+}
+</script>
+
+<script>
+{
+const tz='Asia/Kolkata';
+const now=()=>new Date(new Date().toLocaleString('en-US',{timeZone:tz}));
+const clk=document.getElementById('clk');
+let ticks='';for(let i=0;i<60;i++){const a=i*6*Math.PI/180,l=i%5?3:6;ticks+=`<line x1="${60+(54-l)*Math.sin(a)}" y1="${60-(54-l)*Math.cos(a)}" x2="${60+54*Math.sin(a)}" y2="${60-54*Math.cos(a)}" stroke="${i%5?'#ccc':'#999'}" stroke-width="${i%5?.6:1.4}"/>`}
+const hand=(deg,len,w,c)=>`<line x1="60" y1="60" x2="${60+len*Math.sin(deg*Math.PI/180)}" y2="${60-len*Math.cos(deg*Math.PI/180)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const draw=()=>{const d=now(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();
+clk.innerHTML=`${ticks}<text x="60" y="38" text-anchor="middle" font-size="7" fill="#888" font-family="Bricolage Grotesque">NOIDA</text>${hand((h%12)*30+m/2,26,3.6,'#111')}${hand(m*6,40,2.6,'#111')}${hand(s*6,46,1,'#e5483b')}<circle cx="60" cy="60" r="2.4" fill="#e5483b"/>`;
+document.getElementById('clockBar').textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
+draw();setInterval(draw,1000);
+const n=now(),wd=['S','M','T','W','T','F','S'];
+document.getElementById('calDay').textContent=n.toLocaleDateString('en-US',{weekday:'long'});
+document.getElementById('calNum').textContent=n.getDate();
+(document.getElementById('dkD')||{}).textContent=n.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase();
+(document.getElementById('dkN')||{}).textContent=n.getDate();
+const first=new Date(n.getFullYear(),n.getMonth(),1).getDay(),days=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();
+let g=wd.map(x=>`<span>${x}</span>`).join('')+'<span></span>'.repeat(first);
+for(let i=1;i<=days;i++)g+=`<span class="${i===n.getDate()?'on':''}">${i}</span>`;
+document.getElementById('calGrid').innerHTML=g;
+const wk=['Su','Mo','Tu','We','Th','Fr','Sa'],ic=['☀','☀','⛅','☀','☀','⛅','☀'];let w='';
+for(let i=0;i<7;i++){const d=new Date(n);d.setDate(n.getDate()+i);w+=`<span><b>${wk[d.getDay()]}</b><i>${ic[i]}</i>${['Design','Ship','Test','Build','Iterate','Review','Rest'][i]}</span>`}
+document.getElementById('wk').innerHTML=w;
+}
+</script>
+<style>
+.cs{position:fixed;inset:0;z-index:60;background:#fff;overflow-y:auto;display:none}
+.cs.on{display:block;animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.cs .top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:12px max(3vw,16px);background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);font-size:14px}
+.cs .top a{text-decoration:none;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--soft)}
+.cs .top span{margin-left:auto;color:var(--mute)}
+.cs .hero2{max-width:1040px;margin:0 auto;padding:56px max(3vw,16px) 30px}
+.cs .tag2{font-size:11px;font-weight:600;letter-spacing:.12em;color:#9a9da4}
+.cs h1{font-size:clamp(32px,4.6vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:10px 0 16px;text-wrap:balance}
+.cs .lead{font-size:clamp(17px,1.6vw,20px);color:#555960;max-width:720px;margin:0}
+.cs .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.cs .meta b{display:block;font-size:12px;color:#9a9da4;font-weight:600;letter-spacing:.06em;margin-bottom:4px}
+.cs .img{max-width:1100px;margin:10px auto 0;padding:0 max(3vw,16px)}
+.cs .img .bw{transform:none}.cs .img .ui{height:clamp(300px,42vw,470px);font-size:clamp(8px,1vw,11px)}
+.cs .body2{max-width:760px;margin:0 auto;padding:50px max(3vw,16px) 30px}
+.cs h2{font-size:26px;margin:46px 0 12px}
+.cs .body2 p{color:#46494f;font-size:17px;line-height:1.7;margin:0 0 14px}
+.cs ul.dec{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.cs ul.dec li{padding:16px 18px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.cs ul.dec b{display:block;margin-bottom:2px}
+.cs ol.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.cs ol.steps li{counter-increment:s;padding:16px;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.cs ol.steps li:before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--blue);color:#fff;font-weight:700;font-size:13px;margin-bottom:8px}
+.cs .note2{font-size:14px;color:#8a8d94;border-left:3px solid var(--tab);padding-left:12px}
+.cs .next{max-width:760px;margin:20px auto 80px;padding:0 max(3vw,16px)}
+.cs .next a{display:flex;justify-content:space-between;align-items:center;padding:22px;border-radius:16px;background:var(--soft);text-decoration:none;font-weight:700;font-size:20px}
+.cs .next small{display:block;font-size:12px;color:#9a9da4;font-weight:600;letter-spacing:.1em}
+.cs .fg{margin:22px 0}.cs .fg img{width:100%;display:block;border-radius:12px;box-shadow:0 0 0 1px #e2e3e7,0 14px 34px rgba(20,25,60,.10);cursor:zoom-in;background:var(--soft)}
+.cs .fg figcaption,.cs .cap{font-size:13px;color:#8a8d94;margin-top:8px}
+.cs .img .fg{margin:0}.cs .vid{width:100%;display:block;border-radius:14px;background:#000;box-shadow:0 20px 44px rgba(20,25,60,.18)}
+.cs .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 20px;margin:0 -8vw}
+@media(max-width:1000px){.cs .gal{margin:0}}
+.cs h3{font-size:19px;margin:30px 0 8px}
+.cs .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:22px}.cs .stats div{padding:18px;border-radius:14px;background:var(--soft);font-size:14px;color:var(--mute)}.cs .stats b{display:block;font-size:34px;line-height:1;color:#0F3CD9;margin-bottom:6px}
+.cs .tb2{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0 6px}.cs .tb2 th,.cs .tb2 td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.cs .tb2 th{font-size:12px;color:#8a8d94;font-weight:600}.cs .tb2 td:first-child{font-weight:600}
+.cs .scroll{overflow-x:auto}
+.cs .pvw{margin:18px -8vw 10px}@media(max-width:1000px){.cs .pvw{margin:18px 0 10px}}
+.cs .pvt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.cs .pvt button{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px 'Bricolage Grotesque',sans-serif;cursor:pointer;color:#555960}
+.cs .pvt button b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--soft);font-size:12px}
+.cs .pvt button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.cs .pvt button.on b{background:#fff;color:var(--ink)}
+.cs .pvs{position:relative}
+.cs .bw2{border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #e2e3e7,0 22px 50px rgba(20,25,60,.16);background:#fff}
+.cs .bt2{height:30px;background:#f1f2f4;border-bottom:1px solid #e3e4e8;display:flex;align-items:center;gap:6px;padding:0 12px}.cs .bt2 i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.cs .bt2 i+i{background:#febc2e}.cs .bt2 i+i+i{background:#28c840}.cs .bt2 span{margin-left:12px;font-size:12px;color:#888}
+.cs .bw2 img{display:block;width:100%;cursor:zoom-in}
+.cs .pvc{font-size:15px!important;color:#555960!important;margin:12px 0 0!important;min-height:3em;padding-right:110px}
+.cs .pvn{position:absolute;right:0;bottom:4px;display:flex;gap:8px}.cs .pvn button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:17px;cursor:pointer}.cs .pvn button:hover{background:var(--soft)}
+.cs .pfx{margin:18px -8vw 0;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #e2e3e7,0 22px 50px rgba(20,25,60,.16);background:#fff}@media(max-width:1000px){.cs .pfx{margin:18px 0 0}}
+.cs .pfx .bt2 a{margin-left:auto;font-size:13px;font-weight:600;color:#1a73e8;text-decoration:none}.cs .pfx .bt2 a:hover{text-decoration:underline}
+.cs .pfr{position:relative;width:100%;aspect-ratio:1440/900;overflow:hidden;background:#f4f6fb}
+.cs .pfr iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0}
+.cs .fgp{margin:18px -8vw 0;aspect-ratio:16/10;border-radius:12px;background:repeating-linear-gradient(45deg,#f6f7f9 0 14px,#f1f2f5 14px 28px);box-shadow:0 0 0 1px #e2e3e7;display:grid;place-items:center}@media(max-width:1000px){.cs .fgp{margin:18px 0 0}}
+.cs .fgp-in{display:grid;justify-items:center;gap:6px;text-align:center}.cs .fgp-ic{width:56px;height:56px;border-radius:14px;background:#1e1e1e;color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;margin-bottom:6px}.cs .fgp-in span{color:var(--mute);font-size:14px}
+.cs .fgl{position:relative;display:block;margin:18px -8vw 0;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #e2e3e7,0 22px 50px rgba(20,25,60,.16);text-decoration:none}@media(max-width:1000px){.cs .fgl{margin:18px 0 0}}
+.cs .fgl img{display:block;width:100%;transition:transform .4s,filter .4s}.cs .fgl:hover img{transform:scale(1.02);filter:brightness(.8)}
+.cs .fgl-ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;background:rgba(10,20,50,.28)}
+.cs .fgl-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:#fff;color:#111;font:700 17px 'Bricolage Grotesque',sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.cs .fgl-ic{width:26px;height:26px;border-radius:7px;background:#1e1e1e;color:#fff;display:grid;place-items:center;font-size:14px}
+.cs .fgl-ov small{color:#fff;font-size:13px;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.cs .vp{margin:18px -8vw 0;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #e2e3e7,0 22px 50px rgba(20,25,60,.16);background:#fff}@media(max-width:1000px){.cs .vp{margin:18px 0 0}}
+.cs .vp-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#1e1e1e;color:#ddd;font-size:13px;flex-wrap:wrap}
+.cs .vp-dots{display:flex;gap:6px;margin-right:4px}.cs .vp-dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.cs .vp-dots i+i{background:#febc2e}.cs .vp-dots i+i+i{background:#28c840}
+.cs .vp-t{flex:1;min-width:160px;color:#bbb}
+.cs .vp-b{border:0;background:#333;color:#fff;font:600 13px 'Bricolage Grotesque',sans-serif;padding:6px 12px;border-radius:7px;cursor:pointer;text-decoration:none}.cs .vp-b:hover{background:#4a4a4a}
+.cs .vp-st{position:relative;background:#f4f6fb;overflow:auto}
+.cs .vp-img{display:block;width:100%;user-select:none}
+.cs .vp-wrap{position:relative}.cs .vp-hs{position:absolute;inset:0}
+.cs .vp-hs button{position:absolute;border:0;padding:0;background:transparent;border-radius:6px;cursor:pointer;outline:2px solid transparent;transition:outline-color .2s,background .2s}
+.cs .vp-hs button:hover,.cs .vp-hs button:focus-visible,.cs .vp.flash .vp-hs button{outline-color:rgba(26,115,232,.9);background:rgba(26,115,232,.12)}
+.cs .vp:fullscreen{display:flex;flex-direction:column;border-radius:0;margin:0;background:#111}.cs .vp:fullscreen .vp-st{flex:1;display:grid;place-items:start center}.cs .vp:fullscreen .vp-img{width:auto;max-width:100%;max-height:calc(100vh - 46px)}
+.cs .vp:fullscreen .vp-wrap{display:inline-block;line-height:0}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(10,12,18,.86);display:none;place-items:center;padding:3vw;cursor:zoom-out}.lb.on{display:grid}.lb img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+</style>
+<div class="cs" id="cs" role="dialog" aria-modal="true" aria-label="Case study"><div class="top"><a href="#top">← Back</a><b id="csT"></b><span>Rohit Rawat</span></div><div id="csB"></div></div>
+<div class="lb" id="lb" role="dialog" aria-label="Image viewer"><img alt=""></div>
+
+<script>
+{
+const I=s=>'img/'+s;
+const fig=(src,cap)=>`<figure class="fg"><img src="${I(src)}" alt="${cap||''}" loading="lazy" data-zoom>${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
+const gal=(arr)=>`<div class="gal">${arr.map(a=>fig(a[0],a[1])).join('')}</div>`;
+const dec=arr=>`<ul class="dec">${arr.map(a=>`<li><b>${a[0]}</b>${a[1]}</li>`).join('')}</ul>`;
+const steps=arr=>`<ol class="steps">${arr.map(a=>`<li><b>${a[0]}</b><br>${a[1]}</li>`).join('')}</ol>`;
+const stats=arr=>`<div class="stats">${arr.map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('')}</div>`;
+const C={
+vhc:{t:'VHC · Vendor Health Check',tag:'CREDIT IQ · UX CASE STUDY',h:'Is this vendor safe? One score, six signals.',lead:'Vendor Health Check brings every signal a credit analyst needs about a vendor into one entity view inside Credit iQ, so they can decide whether to extend credit in minutes instead of hours.',meta:[['Role','UI/UX & product designer'],['Product','Credit iQ · ChainSight'],['Scope','Research, IA, UI, design system'],['Company','M1xchange']],
+hero:`<video class="vid" src="vhc.mp4" poster="${I('vhc-3.jpg')}" controls playsinline preload="metadata"></video><p class="cap">Case study walkthrough · 1 min</p>`,
+s:[['Figma prototype','<p>The clickable Figma prototype.</p><div class="vp" data-screen="login"><div class="vp-bar"><span class="vp-dots"><i></i><i></i><i></i></span><span class="vp-t">VHC prototype · click the highlighted areas</span><button type="button" class="vp-b" data-vp="restart">Restart</button><button type="button" class="vp-b" data-vp="fs">⤢ Full screen</button><a class="vp-b" href="https://www.figma.com/proto/CuS9xv9s9vLYZ9212QJckn/VHC---Vendor-Health-Check?node-id=4212-69493&amp;p=f&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=63%3A1852&amp;starting-point-node-id=4212%3A69493" target="_blank" rel="noopener">Open in Figma ↗</a></div><div class="vp-st"><div class="vp-wrap"><img class="vp-img" src="img/vhc-login.jpg" alt="VHC prototype screen"><div class="vp-hs"></div></div></div></div>'],
+['The problem','<p>Today, every vendor check means six portals: MCA filings, GST returns, EPFO records, credit ratings, TReDS invoices, and news and litigation. Analysts work from spreadsheets and copy-paste, red flags are found late, and there is no single score to start from.</p>'+fig('vhc-44.jpg','Six portals, spreadsheets and copy-paste — the starting point')],
+['Who we designed for','<p>Priya, a credit risk analyst at an anchor bank, reviews dozens of vendors every month. Her need is simple: <i>"I need to know if I can trust this vendor, fast."</i></p>'+dec([['Goals','Judge vendor health in minutes; spot risk before disbursal'],['Pain points','Data spread across six portals; no way to compare vendors; red flags surface too late'],['Needs','One score she can trust, evidence behind every number, flags she can scan']])+fig('vhc-50.jpg','Primary persona')],
+['UX approach','<p>Six sources, one entity, six tabs. I mapped every data source to a single vendor entity and organised it into tabs: score and trends, P&amp;L and balance sheet, GST · EPFO · litigation, TReDS behaviour, flags and news, and directors and sellers.</p>'+steps([['Research','Analyst interviews and portal audit'],['Data mapping','Every field to one entity'],['IA','Six tabs, one score'],['Wireframes','Layouts and states'],['UI & system','Built on the shared DS'],['Iterate','Review and refine']])+fig('vhc-56.jpg','Information architecture: one vendor entity, six tabs')],
+['Getting in & onboarding','<p>A calm, branded sign-in, then bulk PAN onboarding: upload a vendor file, validate every entry, and fetch details only for the ready rows — with a clear warning when the credit balance runs short.</p>'+gal([['vhc-login.jpg','Sign in'],['vhc-bulk.jpg','Bulk upload: upload, validate, fetch details']])],
+['Portfolio dashboard','<p>Every monitored vendor and customer on one screen: portfolio KPIs, credit-health filters with counts, and entity cards that show score, risk band, high flags and a trend line at a glance.</p>'+fig('vhc-dash.jpg','Portfolio Credit Health dashboard')],
+['Entity overview','<p>One score, six signals. Each category is weighted, scored out of 100 and tracked over ten years, so the composite credit health is never a black box.</p>'+fig('vhc-overview.jpg','Entity overview: composite credit health, weighted category sub-scores and score trend')],
+['Financial performance','<p>Financials explain how each score is computed, not just the result: revenue, other income, operating EBITDA and PAT across three years, with the scoring rule written out beside the number.</p>'+fig('vhc-financial.jpg','Financial › Performance: score, how it is computed, and 3-year revenue and profit')],
+['Compliance at a glance','<p>24 months of GST and EPFO filings in one timeline. Every flag has a colour and a word, so it reads even without colour.</p>'+fig('vhc-compliance.jpg','Compliance › Filings: compliance score, GST and EPFO on-time filing, 24-month GST timeline')],
+['How they really pay','<p>TReDS behaviour shows the M1 score, its drivers, and every due month coloured by what actually happened — paid on time, late or overdue. The seller profile screens every seller against the buyer for shared directors, addresses, phones or logins.</p>'+gal([['vhc-26.jpg','TReDS repayment behaviour by due month'],['vhc-sellers.jpg','Operational › Seller profile: seller screening register and buyer–seller connections']])],
+['Signals','<p>A rule-based observation engine: every flag is a deterministic threshold on filed data, with the rule and the observed value shown, so analysts can trust and explain it.</p>'+fig('vhc-signals.jpg','Signals: high-severity and watch flags with rule and observed value')],
+['Designed for the messy cases','<p>Manual financial upload has eight states — from missing data to submitted — and each one has a single, clear next step.</p>'+fig('vhc-32.jpg','Eight upload states, one next step each')],
+['One design system','<p>The whole product is built on the design system I created from scratch and shared across M1, M3 and UFX: colour, type, status tags and components.</p>'+fig('vhc-38.jpg','Shared colours, type, status tags and components')]],next:'mynie'},
+
+mynie:{t:'Mynie AI · Phase 2',tag:'CREDIT IQ (VHC) · UX CASE STUDY · PHASE 2',h:'Mynie AI that works beside the dashboard.',lead:'Phase 2 moves Mynie from a full-page chat into a side panel. It knows which screen you are on, asks questions about that screen, and lights up the exact cards and sections its answer is based on.',meta:[['Role','Product designer'],['Product','Credit iQ · VHC'],['Phase','2 — contextual assistant'],['Date','Dec 2026']],
+hero:fig('my-1.jpg','"Which are my top portfolio companies by exposure?" — the answer sits in the panel and the 3 companies glow on the dashboard.'),
+s:[['Prototype preview · Phase 2 – Contextual Mynie AI','<p>Try the Phase 2 prototype yourself: click <b>Ask Mynie AI</b>, pick “Which are my top portfolio companies by exposure?”, or hover a company card and click <b>Ask Mynie</b>. The dashboard stays live beside the panel.</p><div class="pfx"><div class="bt2"><i></i><i></i><i></i><span>Credit iQ · Mynie AI Phase 2 — interactive preview</span><a href="mynie-p2.html" target="_blank" rel="noopener">Open full screen ↗</a></div><div class="pfr"><iframe src="mynie-p2.html" title="Mynie AI Phase 2 interactive prototype" loading="lazy" width="1440" height="900"></iframe></div></div><p class="cap">Interactive preview with sample data. Best on a laptop or desktop.</p>'],
+['What changed from Phase 1',`<div class="scroll"><table class="tb2"><thead><tr><th>Area</th><th>Phase 1</th><th>Phase 2</th></tr></thead><tbody><tr><td>Where it lives</td><td>Full page that replaces the dashboard</td><td>Side panel; the dashboard stays in view</td></tr><tr><td>Questions</td><td>Same starter questions everywhere</td><td>Questions change with the page or company</td></tr><tr><td>Proof</td><td>Source card with "View all details"</td><td>Related cards or sections glow on screen</td></tr><tr><td>Waiting</td><td>Typing dots</td><td>Mynie visibly scans the screen it is reading</td></tr></tbody></table></div>`+steps([['Hover','"Ask Mynie" appears on a company card'],['Panel','Opens beside the dashboard with questions for that screen'],['Scan','Mynie shows what it is reading'],['Highlight','Related cards or sections glow'],['Go deeper','Opens the right tab; the chat carries on']])],
+['The problem','<p>Phase 1 answered questions, but it took users away from their work.</p>'+dec([['Lost context','The chat covered the dashboard. Users had to remember what they were looking at, then jump back to check it.'],['Generic starting point','Starter questions were the same on every page.'],['Answers felt detached','A source card named the section, but users had to click through and find the number themselves.']])+'<p><b>Phase 2 goal:</b> keep users on the screen they are reviewing, let them ask from any company card, and show the answer\'s evidence right on that screen.</p>'+fig('my-2.jpg','The Credit iQ portfolio dashboard — Phase 2 had to fit here without hiding any of it')],
+['Decision 1 · Ask from where you are',dec([['Hover, not clutter','The "Ask Mynie" chip appears only on hover, so the grid stays calm. On touch screens it is always visible.'],['No surprise answers','Clicking the chip opens the panel scoped to that company — the user picks what to ask.'],['Questions follow the screen','Portfolio questions on the dashboard; company questions from a card or company page.'],['Clear scope','"Answering for" shows what Mynie is looking at; "Use full portfolio" switches back in one click.']])+fig('my-3.jpg','Every card has an Ask Mynie entry, and it only opens the panel')],
+['Decision 2 · A context-aware panel',dec([['Full-width question rows','Rows with an arrow, not small chips, so long questions stay readable.'],['The dashboard stays live','The panel is 440 px wide and cards reflow beside it; Expand switches to full width.'],['The chat carries over','On another screen Mynie adds "Now answering for…" with fresh questions, and the chat stays.']])+fig('my-4.jpg','Same panel, different questions for the portfolio and for one company')],
+['Decision 3 · Show the evidence on screen',dec([['Waiting that explains itself','A light band sweeps the screen and the panel lists each step, so a 2-second wait feels like work, not lag.'],['A glow, not numbers','An earlier version added "#1, #2" tags. A moving logo-gradient border was enough, and reads as "found by AI".'],['Easy to undo','Each highlight has a "Mynie · related to your question ×" tag and a Clear highlight action.']])+fig('my-5.jpg','Mynie scans the screen, then highlights what the answer is based on')],
+['Outcome','<p>Users can now ask, get an answer and check the evidence without leaving the screen they are reviewing. Answers point to real UI, not just a link.</p><p>Based on review we removed the header button, the briefing block, the source card, the sample-data and scope lines, and the numbered tags.</p>'+fig('my-6.jpg','Answers open the right tab and section, so users check the numbers in one step')+'<h3>Next steps</h3>'+dec([['Usability test','With credit and relationship managers'],['Live data','Connect answers to live VHC data and real page routing'],['Answer rules','Tone, confidence and when to say "not enough data"']])]],next:'m3'},
+
+m3:{t:'M3 Lead Generation',tag:'PRODUCT DESIGN CASE STUDY · M1XCHANGE · 2026',h:'A lead origination & financier console for cross-border trade finance.',lead:'Redesigning how relationship managers capture trade finance leads, match them to financier mandates and close deals — all inside one auditable workflow.',meta:[['Role','Lead UI/UX designer'],['Team','Product + Engineering'],['Platform','Staff portal, financier portal, client page'],['Foundation','Shared M1 / M3 / UFX system']],
+hero:stats([['4','user roles across two portals'],['9','product modules designed'],['8','deal statuses in one state machine'],['7','transaction currencies supported']])+fig('m3-1.jpg',''),
+s:[['Overview','<p>M1NXT ITFS (International Trade Finance Services) is M1xchange\'s console for cross-border trade finance. Relationship managers capture leads, the platform screens each one against every financier\'s mandate, financiers respond with indicative offers in their own portal, and the RM accepts one offer to close the deal. I owned the end-to-end design: flows, information architecture, UI, states, validation copy and handoff.</p>'],
+['Figma prototype','<p>The clickable Figma prototype.</p><div class="fgp" id="figma-m3"><div class="fgp-in"><div class="fgp-ic">F</div><b>Figma prototype</b><span>Coming soon</span></div></div>'],
+['The problem','<p>Trade finance deals lived in spreadsheets, inboxes and memory.</p>'+dec([['Re-keyed party data','The same seller or buyer details were typed again for every deal.'],['Manual mandate matching','RMs had to remember which financier funds which industry, product, tenor and turnover band.'],['Identity disclosed too early','Client identities reached financiers before they were onboarded.'],['Offers by email, no audit','Offers and decisions travelled over email with no reliable trail.']])],
+['Design goals',dec([['Enter once','One master record per party, with inline "Add new".'],['Match automatically','Every combination screened against every mandate: Strong fit, Partial fit or Not eligible.'],['Protect identity','Pre-onboarded financiers see masked names and watermarked, view-only documents.'],['Record everything','Status changes, uploads, messages and offers logged against each combination.'],['Scale capture','Single form, bulk Excel upload and client links.'],['Stay consistent','Reuse the shared M1 / M3 / UFX components.']])],
+['Users & structure','<p>Two portals, four roles, one shared record: Relationship Manager, Team Lead (a new role), Admin and Financier User — plus clients who submit through a time-limited link. The combination, not the lead, is the unit of work: one lead can pair one buyer with several sellers, and each pairing has its own status, documents and audit trail.</p>'+gal([['m3-7.jpg','Users and roles'],['m3-9.jpg','Domain model'],['m3-10.jpg','From lead to closed deal, with the status state machine'],['m3-11.jpg','Information architecture']])],
+['The lead pipeline','<p>One home for every deal. Tabs follow the lifecycle, an Active / Draft toggle keeps unfinished leads out of the way, and a Summary toggle turns the list into insight without losing filters.</p>'+gal([['m3-14.jpg','Lead pipeline'],['m3-15.jpg','Summary view with KPIs and charts']])],
+['Capturing leads & working deals','<p>Three ways to bring a lead in, then everything needed to take it to a close: forms built around the combination, bulk uploads that fix bad rows instead of rejecting files, and offers compared directly against the ask.</p>'+gal([['m3-17.jpg','Create lead · single'],['m3-18.jpg','Bulk upload with row-level validation'],['m3-19.jpg','Every combination as its own card'],['m3-21.jpg','Offer decisions: compare the ask with the offer']])],
+['Client submission links','<p>Clients enter their own deal details through a secure, time-limited link — no account needed — and nothing enters the platform without the RM\'s review.</p>'+gal([['m3-23.jpg','Share lead link and email studio'],['m3-24.jpg','Guided client form'],['m3-26.jpg','Review and approve']])],
+['Profiles & the party master','<p>Sellers, buyers and financiers are entered once and reused everywhere. A financier\'s mandate drives eligibility screening, so its profile puts the outcome first.</p>'+gal([['m3-28.jpg','Profiles'],['m3-29.jpg','Seller / buyer relationship view'],['m3-30.jpg','Financier profile and eligibility']])],
+['Rules, system & what\'s next','<p>Every field has a specific rule and an error message that explains the fix instead of just saying "invalid". The console is built from the shared M1 / M3 / UFX design system.</p>'+gal([['m3-34.jpg','Validation and UX copy'],['m3-35.jpg','Design system'],['m3-36.jpg','What\'s next']])+'<p>The result is a single, auditable flow from client conversation to closed deal — replacing re-keying, guesswork matching and email offers with structure the whole team can trust.</p>']],next:'ds'},
+
+ds:{t:'M1 design system',tag:'DESIGN SYSTEMS · CASE STUDY',h:'One design system. Three products.',lead:'I created the M1xchange design system from scratch. It is now shared across M1, M3 and UFX, and every project on this page — VHC, Mynie AI and M3 Lead Generation — is built on it.',meta:[['Role','Creator & maintainer'],['Products','M1 · M3 · UFX'],['Tools','Figma variables & components'],['Since','2025']],
+hero:fig('vhc-38.jpg','Colour, type, status tags and components'),
+s:[['Figma prototype','<p>The clickable Figma prototype.</p><div class="fgp" id="figma-ds"><div class="fgp-in"><div class="fgp-ic">F</div><b>Figma prototype</b><span>Coming soon</span></div></div>'],
+['Foundations',dec([['Colour','Primary blue for actions, deep navy for header and brand, green for success, amber for warnings, red for errors.'],['Type','Inter, 12 to 48 px.'],['Status tags','Every status carries a colour and a word, so it reads without colour.']])],
+['Reused components','<p>M1 header, M3 side menu, breadcrumb, tabs, data table with column search, filter chips, status badges, stepper, drawers, confirmation dialogs, alerts, stat cards, empty states, file upload and message log.</p>'+fig('m3-35.jpg','The system as used in M3 Lead Generation')],
+['Patterns',dec([['Reference, never copy','Master records with inline "Add new".'],['Guard the irreversible','Confirmations for onboarding, rejecting and closing.'],['Design every state','Empty, error, warning, OTP and email variants.'],['Consistent layouts','Lists: filter bar → table → actions. Records: header card → tabs → detail grid. Create and edit in wide drawers.']])],
+['In use',gal([['vhc-overview.jpg','VHC entity overview'],['my-2.jpg','Credit iQ portfolio dashboard'],['m3-19.jpg','M3 lead overview'],['m3-29.jpg','M3 profile']])]],next:'vhc'}};
+
+const cs=document.getElementById('cs'),csB=document.getElementById('csB'),csT=document.getElementById('csT');
+const show=()=>{const k=(location.hash.match(/^#case-(\w+)$/)||[])[1],c=C[k];
+ if(!c){if(cs.classList.contains('on')){cs.classList.remove('on');document.body.style.overflow='';const v=cs.querySelector('video');if(v)v.pause()}return}
+ const nx=C[c.next];csT.textContent=c.t;
+ csB.innerHTML=`<div class="hero2"><div class="tag2">${c.tag}</div><h1>${c.h}</h1><p class="lead">${c.lead}</p><div class="meta">${c.meta.map(m=>`<div><b>${m[0]}</b>${m[1]}</div>`).join('')}</div></div><div class="img">${c.hero}</div><div class="body2">${c.s.map(s=>`<h2>${s[0]}</h2>${s[1]}`).join('')}</div><div class="next"><a href="#case-${c.next}"><span><small>NEXT PROJECT</small>${nx.t}</span>→</a></div>`;
+ cs.classList.add('on');cs.scrollTop=0;document.body.style.overflow='hidden'};
+addEventListener('hashchange',show);show();
+const VP={login:{w:1440,h:900,hs:[[761,561,1191,597,'dash']]},
+ dash:{w:1440,h:894,hs:[[40,395,1401,894,'overview'],[1156,66,1260,94,'bulk']]},
+ bulk:{w:1332,h:827,hs:[[1262,8,1296,40,'dash'],[1066,749,1290,777,'overview']]},
+ overview:{w:1440,h:894},financial:{w:1440,h:894},compliance:{w:1440,h:894},signals:{w:1440,h:894},sellers:{w:1440,h:1170}};
+const TABS=[[32,212,142,258,'overview'],[142,212,250,258,'financial'],[250,212,380,258,'compliance'],[380,212,505,258,'sellers'],[505,212,603,258,'signals'],[36,138,72,180,'dash'],[1156,66,1260,94,'bulk']];
+['overview','financial','compliance','signals','sellers'].forEach(k=>VP[k].hs=TABS);
+const vpShow=(box,k)=>{const d=VP[k];box.dataset.screen=k;const im=box.querySelector('.vp-img');im.src='img/vhc-'+k+'.jpg';const hs=box.querySelector('.vp-hs');
+ hs.innerHTML=d.hs.map(h=>`<button type="button" data-go="${h[4]}" aria-label="Go to ${h[4]}" style="left:${h[0]/d.w*100}%;top:${h[1]/d.h*100}%;width:${(h[2]-h[0])/d.w*100}%;height:${(h[3]-h[1])/d.h*100}%"></button>`).join('');
+ const st=box.querySelector('.vp-st');st.scrollTop=0};
+const vpInit=()=>document.querySelectorAll('.vp').forEach(b=>{if(!b.dataset.init){b.dataset.init=1;vpShow(b,'login')}});
+cs.addEventListener('click',e=>{const box=e.target.closest('.vp');if(!box)return;
+ const go=e.target.closest('[data-go]'),act=e.target.closest('[data-vp]');
+ if(go){vpShow(box,go.dataset.go);return}
+ if(act&&act.dataset.vp==='restart'){vpShow(box,'login');return}
+ if(act&&act.dataset.vp==='fs'){try{if(document.fullscreenElement)document.exitFullscreen();else box.requestFullscreen().catch(()=>{})}catch(err){}return}
+ if(e.target.closest('.vp-st')){box.classList.add('flash');setTimeout(()=>box.classList.remove('flash'),700)}});
+document.addEventListener('fullscreenchange',()=>document.querySelectorAll('.vp [data-vp="fs"]').forEach(b=>b.textContent=document.fullscreenElement?'✕ Exit full screen':'⤢ Full screen'));
+addEventListener('hashchange',()=>setTimeout(vpInit,30));setTimeout(vpInit,60);
+
+const fitPf=()=>document.querySelectorAll('.pfr').forEach(w=>{const f=w.querySelector('iframe');if(f)f.style.transform='scale('+(w.clientWidth/1440)+')'});
+addEventListener('resize',fitPf);addEventListener('hashchange',()=>setTimeout(fitPf,30));setTimeout(fitPf,60);
+
+const PVC=['The portfolio dashboard with an Ask Mynie AI button and an Ask Mynie chip on every company card.','Ask Mynie AI opens a side panel beside the dashboard, with portfolio questions as full-width rows.','After a question, Mynie scans the screen and lists each step while the cards pulse.','The answer sits in the panel, and the top companies by exposure glow on the dashboard.'];
+const setStep=(box,i)=>{const im=box.querySelector('img[data-srcs]');const srcs=im.dataset.srcs.split('|');i=(i+srcs.length)%srcs.length;box.dataset.i=i;im.src=srcs[i];box.querySelector('.pvc').textContent=PVC[i];box.querySelectorAll('[data-step]').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)})};
+cs.addEventListener('click',e=>{const st=e.target.closest('[data-step]'),nv=e.target.closest('[data-nav]');if(!st&&!nv)return;const box=e.target.closest('.pvw');const cur=+(box.dataset.i||0);setStep(box,st?+st.dataset.step:cur+(+nv.dataset.nav))});
+
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+cs.addEventListener('click',e=>{const im=e.target.closest('[data-zoom]');if(!im)return;lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('on')});
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(lb.classList.contains('on'))lb.classList.remove('on');else if(cs.classList.contains('on'))location.hash='top'});
+
+/* drag and drop on the desktop */
+const KEY='rr-desk-pos-v2';let pos={};try{pos=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const items=document.querySelectorAll('.desk .drag');
+items.forEach((el,i)=>{const id=el.dataset.id||('d'+i);const p=pos[id];if(p)el.style.translate=`${p[0]}px ${p[1]}px`;
+ let sx,sy,ox,oy,moved=false,on=false;
+ el.addEventListener('pointerdown',e=>{if(e.button||matchMedia('(max-width:900px)').matches)return;on=true;moved=false;sx=e.clientX;sy=e.clientY;const t=(el.style.translate||'0px 0px').split(' ');ox=parseFloat(t[0])||0;oy=parseFloat(t[1])||0;el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)<4)return;if(!moved){moved=true;el.classList.add('dragging');document.querySelectorAll('.desk .drag').forEach(o=>o.style.zIndex='');el.style.zIndex=20}el.style.translate=`${ox+dx}px ${oy+dy}px`});
+ const end=()=>{if(!on)return;on=false;el.classList.remove('dragging');if(moved){const t=el.style.translate.split(' ');pos[id]=[parseFloat(t[0]),parseFloat(t[1])];try{localStorage.setItem(KEY,JSON.stringify(pos))}catch(e){}}};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+ el.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+ el.addEventListener('dragstart',e=>e.preventDefault());
+});
+const rs=document.getElementById('resetDesk');if(rs)rs.addEventListener('click',()=>{pos={};try{localStorage.removeItem(KEY)}catch(e){}items.forEach(el=>el.style.translate='')});
+}
+</script>
+</body>
+</html>
